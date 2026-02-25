@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إمساكية رمضان 2026 – أسامة ذكريا  </title>
+
+<style>
+:root{
+  --primary:#0f766e;
+  --bg:#f1fdf7;
+  --card:#ffffff;
+  --muted:#64748b;
+  --shadow:0 10px 30px rgba(0,0,0,.08);
+  --radius:18px;
+}
+*{box-sizing:border-box;font-family:"Tajawal",system-ui}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 300px at top right, rgba(13,148,136,.12), transparent 60%),
+    radial-gradient(700px 260px at bottom left, rgba(34,197,94,.10), transparent 60%),
+    linear-gradient(180deg,#f1fdf7,#f7fcf9);
+}
+.header{
+  background:linear-gradient(135deg,#0f766e,#0d9488);
+  color:white;
+  padding:18px;
+  text-align:center;
+}
+.wrap{max-width:900px;margin:auto;padding:14px}
+.dua{
+  background:#ecfdf5;
+  border:1px solid #bbf7d0;
+  border-radius:14px;
+  padding:14px;
+  text-align:center;
+  color:#065f46;
+  margin-bottom:14px;
+}
+.cards{
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap:14px;
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px;
+  position:relative;
+}
+.card.done{
+  opacity:.6;
+  background:#f0fdf4;
+}
+.card h3{
+  margin:0 0 6px;
+  color:var(--primary);
+}
+.times{
+  font-size:13px;
+  line-height:1.9;
+}
+.muted{color:var(--muted)}
+.check{
+  position:absolute;
+  top:10px;
+  left:10px;
+  cursor:pointer;
+  font-size:18px;
+}
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin:20px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>إمساكية رمضان 1447هـ – 2026م</h2>
+  <p>بتوقيت لبنان 🇱🇧</p>
+  <p>عن روح المرحوم <strong>اسامة ذكريا </strong></p>
+</div>
+
+<div class="wrap">
+
+<div class="dua">
+اللهم اغفر له وارحمه واجعل هذا الشهر نوراً في قبره 🤲
+</div>
+
+<div class="cards" id="cards"></div>
+
+<div class="footer">نظام 12 ساعة – الأوقات تقريبية حسب توقيت بيروت</div>
+</div>
+
+<script>
+const STORAGE="IMS_2026_DONE";
+let doneDays=JSON.parse(localStorage.getItem(STORAGE)||"[]");
+
+const days=[
+{d:1,dt:"18-2-2026",s:"03:46 AM",i:"04:46 AM",f:"04:56 AM",sh:"06:17 AM",du:"11:52 AM",as:"02:59 PM",ma:"05:25 PM",is:"06:43 PM"},
+{d:2,dt:"19-2-2026",s:"03:45 AM",i:"04:45 AM",f:"04:55 AM",sh:"06:16 AM",du:"11:52 AM",as:"02:59 PM",ma:"05:26 PM",is:"06:44 PM"},
+{d:3,dt:"20-2-2026",s:"03:44 AM",i:"04:44 AM",f:"04:54 AM",sh:"06:15 AM",du:"11:52 AM",as:"03:00 PM",ma:"05:27 PM",is:"06:45 PM"},
+{d:4,dt:"21-2-2026",s:"03:43 AM",i:"04:43 AM",f:"04:53 AM",sh:"06:14 AM",du:"11:52 AM",as:"03:01 PM",ma:"05:28 PM",is:"06:46 PM"},
+{d:5,dt:"22-2-2026",s:"03:42 AM",i:"04:42 AM",f:"04:52 AM",sh:"06:13 AM",du:"11:52 AM",as:"03:01 PM",ma:"05:29 PM",is:"06:47 PM"},
+{d:6,dt:"23-2-2026",s:"03:41 AM",i:"04:41 AM",f:"04:51 AM",sh:"06:12 AM",du:"11:52 AM",as:"03:02 PM",ma:"05:30 PM",is:"06:48 PM"},
+{d:7,dt:"24-2-2026",s:"03:40 AM",i:"04:40 AM",f:"04:50 AM",sh:"06:11 AM",du:"11:52 AM",as:"03:02 PM",ma:"05:31 PM",is:"06:49 PM"},
+{d:8,dt:"25-2-2026",s:"03:39 AM",i:"04:39 AM",f:"04:49 AM",sh:"06:10 AM",du:"11:52 AM",as:"03:03 PM",ma:"05:32 PM",is:"06:50 PM"},
+{d:9,dt:"26-2-2026",s:"03:38 AM",i:"04:38 AM",f:"04:48 AM",sh:"06:09 AM",du:"11:52 AM",as:"03:03 PM",ma:"05:33 PM",is:"06:51 PM"},
+{d:10,dt:"27-2-2026",s:"03:37 AM",i:"04:37 AM",f:"04:47 AM",sh:"06:08 AM",du:"11:52 AM",as:"03:04 PM",ma:"05:34 PM",is:"06:52 PM"},
+
+{d:11,dt:"28-2-2026",s:"03:36 AM",i:"04:36 AM",f:"04:46 AM",sh:"06:07 AM",du:"11:52 AM",as:"03:04 PM",ma:"05:35 PM",is:"06:53 PM"},
+{d:12,dt:"01-3-2026",s:"03:35 AM",i:"04:35 AM",f:"04:45 AM",sh:"06:06 AM",du:"11:52 AM",as:"03:05 PM",ma:"05:36 PM",is:"06:54 PM"},
+{d:13,dt:"02-3-2026",s:"03:34 AM",i:"04:34 AM",f:"04:44 AM",sh:"06:05 AM",du:"11:52 AM",as:"03:05 PM",ma:"05:37 PM",is:"06:55 PM"},
+{d:14,dt:"03-3-2026",s:"03:33 AM",i:"04:33 AM",f:"04:43 AM",sh:"06:04 AM",du:"11:52 AM",as:"03:06 PM",ma:"05:38 PM",is:"06:56 PM"},
+{d:15,dt:"04-3-2026",s:"03:32 AM",i:"04:32 AM",f:"04:42 AM",sh:"06:03 AM",du:"11:52 AM",as:"03:06 PM",ma:"05:39 PM",is:"06:57 PM"},
+{d:16,dt:"05-3-2026",s:"03:31 AM",i:"04:31 AM",f:"04:41 AM",sh:"06:02 AM",du:"11:52 AM",as:"03:07 PM",ma:"05:40 PM",is:"06:58 PM"},
+{d:17,dt:"06-3-2026",s:"03:30 AM",i:"04:30 AM",f:"04:40 AM",sh:"06:01 AM",du:"11:52 AM",as:"03:07 PM",ma:"05:41 PM",is:"06:59 PM"},
+{d:18,dt:"07-3-2026",s:"03:29 AM",i:"04:29 AM",f:"04:39 AM",sh:"06:00 AM",du:"11:52 AM",as:"03:08 PM",ma:"05:42 PM",is:"07:00 PM"},
+{d:19,dt:"08-3-2026",s:"03:28 AM",i:"04:28 AM",f:"04:38 AM",sh:"05:59 AM",du:"11:52 AM",as:"03:08 PM",ma:"05:43 PM",is:"07:01 PM"},
+{d:20,dt:"09-3-2026",s:"03:27 AM",i:"04:27 AM",f:"04:37 AM",sh:"05:58 AM",du:"11:52 AM",as:"03:09 PM",ma:"05:44 PM",is:"07:02 PM"},
+
+{d:21,dt:"10-3-2026",s:"03:26 AM",i:"04:26 AM",f:"04:36 AM",sh:"05:57 AM",du:"11:52 AM",as:"03:09 PM",ma:"05:45 PM",is:"07:03 PM"},
+{d:22,dt:"11-3-2026",s:"03:25 AM",i:"04:25 AM",f:"04:35 AM",sh:"05:56 AM",du:"11:52 AM",as:"03:10 PM",ma:"05:46 PM",is:"07:04 PM"},
+{d:23,dt:"12-3-2026",s:"03:24 AM",i:"04:24 AM",f:"04:34 AM",sh:"05:55 AM",du:"11:52 AM",as:"03:10 PM",ma:"05:47 PM",is:"07:05 PM"},
+{d:24,dt:"13-3-2026",s:"03:23 AM",i:"04:23 AM",f:"04:33 AM",sh:"05:54 AM",du:"11:52 AM",as:"03:11 PM",ma:"05:48 PM",is:"07:06 PM"},
+{d:25,dt:"14-3-2026",s:"03:22 AM",i:"04:22 AM",f:"04:32 AM",sh:"05:53 AM",du:"11:52 AM",as:"03:11 PM",ma:"05:48 PM",is:"07:07 PM"},
+{d:26,dt:"15-3-2026",s:"03:21 AM",i:"04:21 AM",f:"04:31 AM",sh:"05:52 AM",du:"11:52 AM",as:"03:12 PM",ma:"05:48 PM",is:"07:08 PM"},
+{d:27,dt:"16-3-2026",s:"03:20 AM",i:"04:20 AM",f:"04:30 AM",sh:"05:51 AM",du:"11:52 AM",as:"03:12 PM",ma:"05:48 PM",is:"07:09 PM"},
+{d:28,dt:"17-3-2026",s:"03:19 AM",i:"04:19 AM",f:"04:29 AM",sh:"05:50 AM",du:"11:52 AM",as:"03:13 PM",ma:"05:49 PM",is:"07:10 PM"},
+{d:29,dt:"18-3-2026",s:"03:18 AM",i:"04:18 AM",f:"04:28 AM",sh:"05:49 AM",du:"11:52 AM",as:"03:13 PM",ma:"05:49 PM",is:"07:11 PM"},
+{d:30,dt:"19-3-2026",s:"03:17 AM",i:"04:17 AM",f:"04:20 AM",sh:"05:48 AM",du:"11:52 AM",as:"03:14 PM",ma:"05:49 PM",is:"07:12 PM"}
+];
+
+function render(){
+  const box=document.getElementById("cards");
+  box.innerHTML="";
+  days.forEach(day=>{
+    const done=doneDays.includes(day.d);
+    box.innerHTML+=`
+    <div class="card ${done?'done':''}">
+      <div class="check" onclick="toggle(${day.d})">${done?'✔':'⬜'}</div>
+      <h3>اليوم ${day.d}</h3>
+      <div class="muted">${day.dt}</div>
+      <div class="times">
+        🌙 السحور: ${day.s}<br>
+        ⏳ الإمساك: ${day.i}<br>
+        🌅 الفجر: ${day.f}<br>
+        ☀️ الشروق: ${day.sh}<br>
+        🕌 الظهر: ${day.du}<br>
+        🕒 العصر: ${day.as}<br>
+        🌇 المغرب (الإفطار): ${day.ma}<br>
+        🌙 العشاء: ${day.is}
+      </div>
+    </div>`;
+  });
+}
+
+function toggle(d){
+  if(doneDays.includes(d))
+    doneDays=doneDays.filter(x=>x!==d);
+  else
+    doneDays.push(d);
+  localStorage.setItem(STORAGE,JSON.stringify(doneDays));
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
